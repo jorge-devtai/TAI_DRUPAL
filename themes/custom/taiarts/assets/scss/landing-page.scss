@@ -1,0 +1,1718 @@
+// =============================================================================
+// Landing Page Styles (gge_landing_page)
+// Scoped to body.page-node-type-gge-landing-page
+// =============================================================================
+
+body.page-node-type-gge-landing-page {
+  font-family: 'Inter', sans-serif;
+  /*background-color: #000000;*/ // avoid white gap between fixed header and hero in edit mode
+
+  // =========================================================================
+  // Global overrides: hide admin UI elements (tabs, breadcrumb, edit links)
+  // =========================================================================
+  .breadcrumb,
+  .node__links,
+  .field--name-field-gge-yoast-seo {
+    display: none;
+  }
+
+  // Header/footer: rendered for JS dependencies but visually hidden
+  .landing-page-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  // Remove container constraints so Layout Builder sections go full-bleed
+  .gge-content-wrapper > [role="main"] {
+    max-width: 100%;
+    padding: 0;
+
+    > .row {
+      margin: 0;
+
+      > section {
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  }
+
+  // Layout Builder sections: full-width
+  .layout {
+    max-width: 100%;
+  }
+
+  // =========================================================================
+  // Common CTA Button Style (red, uppercase, square corners)
+  // =========================================================================
+  .btn-cta,
+  .btn-primary,
+  .btn-danger,
+  .landing-cta-btn {
+    background-color: #e53935;
+    border-color: #e53935;
+    color: #ffffff;
+    border-radius: 0;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0.875rem 2rem;
+    font-size: 0.875rem;
+    display: inline-block;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+
+    &:hover,
+    &:focus {
+      background-color: #c62828;
+      border-color: #c62828;
+      color: #ffffff;
+    }
+  }
+
+  // =========================================================================
+  // Section 1: HERO with video background (pixel-perfect match of original)
+  // Class: .landing-hero-video
+  // Structure:
+  //   .landing-hero-video
+  //     .video-background > iframe.desktop-video + iframe.mobile-video
+  //     .header-nav-wrapper (fixed, red) > .logos + .header-nav-container
+  //     .slider-info > h1 + h2 + a.cta-button
+  //     .icon-slider > img (badge universidad)
+  // =========================================================================
+  .landing-hero-video {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    justify-items: center;
+    /* padding: 0 0 2rem;*/ // no top padding → video fills edge-to-edge
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+
+    // Video background layer
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 2;
+      }
+
+      iframe {
+        border: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1.15); // scale up to hide BunnyCDN letterbox
+        width: 100vw;
+        height: 56.25vw;      // 16:9 based on width
+        min-height: 100%;      // never shorter than container
+        min-width: 177.78vh;   // 16:9 based on height
+        pointer-events: none;
+      }
+
+      .desktop-video { display: block; }
+      .mobile-video { display: none; }
+
+      @media (max-width: 767px) {
+        .desktop-video { display: none; }
+        .mobile-video { display: block; }
+      }
+    }
+
+    // Centered text content (flex row of grid → stays centered vertically)
+    // margin-top offsets the fixed header (124px) so text looks optically centered
+    .slider-info {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      justify-items: center;
+      align-self: center;
+      text-align: center;
+      width: 100%;
+      max-width: 1200px;
+      padding: 124px 1rem 0;
+      color: #ffffff;
+
+      .slider-title {
+        font-family: inherit;
+        font-size: 61px;
+        font-weight: 400;
+        line-height: 1;
+        color: #ffffff;
+        margin: 20px 0;
+        max-width: 30ch;
+      }
+
+      .slider-subtitle {
+        font-family: inherit;
+        font-size: 31px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: #ffffff;
+        margin: 10px 0;
+        max-width: 50ch;
+
+        p { margin: 0; color: inherit; }
+      }
+
+      .cta-button {
+        margin-block: clamp(1rem, 0.714rem + 1.43vw, 2rem);
+        display: block;
+        text-align: center;
+        width: fit-content;
+        text-wrap: nowrap;
+        border-radius: 25px;
+        letter-spacing: 1px;
+        font-size: medium;
+        font-weight: 400;
+        text-transform: uppercase;
+        background-color: #d12216;
+        color: #fff !important;
+        text-decoration: none;
+        padding: 10px 20px;
+        transition: all .3s ease;
+        border: 1px solid #d12216;
+
+        &:hover {
+          background-color: #fff;
+          color: #000 !important;
+          border: 1px solid #000;
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    // Partner badge (univ. rey juan carlos) — bottom of hero
+    .icon-slider {
+      position: relative;
+      z-index: 3;
+      width: 130px;
+      margin: 0 auto 2rem;
+      justify-self: center;
+      align-self: end;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: brightness(0) invert(1); // badge blanco sobre video oscuro
+      }
+    }
+
+    // Mobile adjustments
+    @media (max-width: 767px) {
+      padding-top: 80px;
+
+      .header-nav-wrapper {
+        height: 70px;
+        padding: 0 20px;
+
+        .logos .logo-tai {
+          width: 150px;
+        }
+
+        .cta-buttonNav {
+          padding: 8px 14px;
+          font-size: 9px;
+        }
+      }
+
+      .slider-info {
+        .slider-title { font-size: 36px; }
+        .slider-subtitle { font-size: 18px; }
+        .cta-button { font-size: 14px; margin: 25px 0; }
+      }
+    }
+  }
+
+  // =========================================================================
+  // Section 2: USP (Unique Selling Proposition)
+  // Two columns: heading left, bullet list right
+  // Class: .landing-usp-section
+  // =========================================================================
+  .landing-usp-section {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 4rem 2rem;
+    background-color: #ffffff;
+
+    @media (min-width: 992px) {
+      padding: 5rem 3rem;
+    }
+
+    // Title in left column
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #000000;
+      margin: 18px 0;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    // Bullet list (right column) with TAI asterisk marker
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        position: relative;
+        padding: 0 0 0 30px;
+        margin-bottom: 16px;
+        font-size: 20px;
+        line-height: 26px;
+        color: #000000;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 6px;
+          width: 20px;
+          height: 20px;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15' preserveAspectRatio='xMidYMin meet'%3E%3Cpath d='M6.7 6.4c-.04-.74-.19-1.48-.45-2.21-.37-1.05-.55-1.78-.55-2.18 0-.56.13-.98.39-1.27.27-.29.6-.44.98-.44.33 0 .62.15.87.44.25.29.37.7.37 1.24 0 .48-.15 1.16-.44 2.03-.28.86-.45 1.65-.52 2.38.59-.38 1.12-.83 1.6-1.37.73-.85 1.27-1.38 1.63-1.58.35-.2.71-.31 1.08-.31s.65.12.89.37c.25.24.37.52.37.85 0 .4-.18.75-.53 1.06-.35.31-1.24.62-2.66.93-.83.18-1.51.39-2.06.63.56.29 1.24.51 2.05.66 1.3.24 2.15.53 2.55.89.41.35.61.74.61 1.16 0 .32-.12.6-.37.84-.24.24-.52.35-.84.35s-.68-.11-1.08-.34c-.39-.23-.91-.73-1.58-1.51-.44-.53-.99-1.02-1.64-1.48.02.61.15 1.28.37 2 .39 1.27.58 2.13.58 2.59 0 .43-.13.79-.39 1.1-.26.29-.53.44-.82.44-.4 0-.76-.16-1.08-.47-.23-.23-.34-.59-.34-1.08s.12-1.13.37-1.85c.25-.73.4-1.23.47-1.5.06-.28.12-.69.18-1.22-.63.42-1.19.89-1.66 1.4-.78.88-1.38 1.44-1.77 1.68-.28.17-.57.26-.87.26-.37 0-.68-.12-.93-.37s-.39-.52-.39-.82c0-.27.11-.55.32-.84.23-.3.56-.55 1-.74.29-.13.95-.3 1.98-.52.67-.14 1.32-.34 1.95-.61-.58-.29-1.27-.52-2.08-.68-1.32-.28-2.14-.53-2.45-.76-.48-.35-.73-.78-.73-1.29 0-.29.12-.55.35-.79.25-.25.53-.37.85-.37.35 0 .73.11 1.13.34.4.23.89.68 1.48 1.37.59.68 1.19 1.2 1.8 1.58Z' fill='black'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-size: contain;
+          background-position: center;
+        }
+      }
+    }
+
+    // CTA button identical to hero (red pill)
+    a.cta-button,
+    .btn-primary,
+    .btn-danger {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 20px 0;
+      background: #d12216;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid #d12216;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #a81a10;
+        border-color: #a81a10;
+      }
+    }
+  }
+
+  // =========================================================================
+  // Landing Header (.landing-header-section)
+  // Fixed top red bar, edited as a Layout Builder section.
+  // Expected content: a text/media block with logo left + CTA right.
+  // =========================================================================
+  .gge-landing-page {
+    >div{
+      >.row {
+        margin-right: 0px;
+        margin-left: 0px;
+      }
+    }
+  }
+ 
+  .layout-builder__section {
+    .landing-header-section {
+      position: relative !important;
+    }
+  }
+  .landing-header-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-height: 124px;
+    z-index: 666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background-color: #d12216;
+    font-family: Arial, Helvetica, sans-serif;
+
+    @media (max-width: 767px) {
+      min-height: 70px;
+      padding: 0 20px;
+    }
+
+    // Two-col layout: logo left, CTA right
+    > .layout,
+    > .row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .layout__region {
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .layout__region--first,
+    .layout__region--second {
+      flex: 0 0 auto;
+    }
+
+    // Logo (media block with SVG/PNG)
+    img,
+    svg {
+      max-width: 250px;
+      max-height: 60px;
+      width: auto;
+      height: auto;
+      display: block;
+      filter: brightness(0) invert(1); // logo blanco
+
+      @media (max-width: 767px) {
+        max-width: 150px;
+      }
+    }
+
+    // CTA button inside the header (white pill)
+    .landing-cta-btn,
+    a.cta-button,
+    .btn-primary,
+    .btn-danger {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 0;
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid #d12216;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #d12216 !important;
+        color: #ffffff !important;
+        border-color: #ffffff;
+      }
+    }
+  }
+
+  // Extra top padding for the hero when a fixed landing header exists.
+  // The landing-header-section overlaps content; add enough to clear it.
+  &:has(.landing-header-section) .landing-hero-video {
+    padding-top: 0; // hero absorbs the overlap via its min-height
+  }
+
+  // =========================================================================
+  // Shared: red pill CTA button across all landing sections
+  // =========================================================================
+  .landing-cta-btn,
+  a.cta-button {
+    margin-block: clamp(1rem, 0.714rem + 1.43vw, 2rem);
+    display: block;
+    text-align: center;
+    width: fit-content;
+    text-wrap: nowrap;
+    border-radius: 25px;
+    letter-spacing: 1px;
+    font-size: medium;
+    font-weight: 400;
+    text-transform: uppercase;
+    background-color: #d12216;
+    color: #fff !important;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: all .3s ease;
+    border: 1px solid #d12216;
+
+    &:hover {
+      background-color: #fff;
+      color: #000 !important;
+      border: 1px solid #000;
+      transform: scale(1.1);
+    }
+  }
+
+  // =========================================================================
+  // Section 2b: FORM SECTION (.landing-form-section)
+  // Two-column light container: text/heading left, lead form right.
+  // Mirrors the original .light-container layout but replaces bullets with
+  // a form. Expected Layout Builder structure: bootstrap_grid_row_2 with
+  // .layout__region--first (text) and .layout__region--second (form block).
+  // =========================================================================
+  .landing-form-section {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 0;
+
+    // Outer wrapper equivalent to .custom-grid (530px + 530px, gap 20px)
+    > .layout,
+    > .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0;
+      .col-md-6 {
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        grid-template-columns: 530px 530px;
+      }
+    }
+
+    .landing-form-block {
+      > .row {
+        margin-left: 0;
+        margin-right: 0;
+        > .col-md-6 {
+          width: 100%;
+        }
+      }
+      > .form-type-phone-international {
+        > .iti {
+          display: block;
+        }
+      }
+      > .form-item-gdpr {
+        label[for="edit-gdpr"]::first-line {
+          color: inherit;
+          font-size: 16px;
+        }
+      }
+      > .lead-form-legal-terms {
+        display: none;
+      }
+    }
+    .layout__region {
+      padding: 80px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    // Left column: heading + optional separator + description
+    .layout__region--first {
+      h2,
+      .title {
+        font-family: inherit;
+        font-size: 48.76px;
+        font-weight: 400;
+        line-height: 58.5px;
+        color: #000000;
+        margin: 18px 0;
+
+        @media (max-width: 767px) {
+          font-size: 32px;
+          line-height: 38px;
+        }
+      }
+
+      // Thin separator line (matches original .separator-line)
+      hr,
+      .separator-line {
+        width: 80%;
+        max-width: 423px;
+        height: 1px;
+        background-color: #808080;
+        border: 0;
+        margin: 20px 0;
+        opacity: 1;
+      }
+
+      p {
+        font-size: 20px;
+        line-height: 26px;
+        color: #000000;
+        margin: 16px 0;
+      }
+    }
+
+    // Right column: form
+    .layout__region--second {
+      justify-content: center;
+
+      // Common Drupal/Webform wrappers
+      form,
+      .webform-submission-form,
+      .gge-af-connector-lead-form-front-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+
+      // Form fields
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #000000;
+        margin: 0 0 4px;
+      }
+
+      .form-control,
+      .form-select,
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        color: #000000;
+        background-color: #ffffff;
+        border: 1px solid #d1d1d1;
+        border-radius: 0;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #d12216;
+          box-shadow: 0 0 0 2px rgba(209, 34, 22, 0.15);
+        }
+
+        &::placeholder {
+          color: #888;
+        }
+      }
+
+      // Grouped first/last name row
+      .row.g-3,
+      .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        @media (min-width: 576px) {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        > [class*="col-"] { padding: 0; }
+      }
+
+      // Checkbox / privacy consent
+      .form-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 8px 0;
+
+        .form-check-input {
+          margin-top: 4px;
+          border-radius: 0;
+          border: 1px solid #d1d1d1;
+
+          &:checked {
+            background-color: #d12216;
+            border-color: #d12216;
+          }
+        }
+
+        .form-check-label {
+          font-size: 12px;
+          line-height: 1.4;
+          color: #555;
+
+          a {
+            color: #d12216;
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .form-legal-text {
+        font-size: 11px;
+        color: #666;
+        line-height: 1.4;
+        margin: 8px 0;
+
+        a { color: #d12216; }
+      }
+
+      // Submit button: red pill full-width
+      button[type="submit"],
+      input[type="submit"],
+      .button--primary,
+      .btn-primary {
+        display: inline-block;
+        width: 100%;
+        padding: 12px 20px;
+        margin-top: 12px;
+        background: #d12216;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid #d12216;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover,
+        &:focus {
+          background: #a81a10;
+          border-color: #a81a10;
+          color: #ffffff;
+        }
+      }
+    }
+
+    // Mobile: stack columns and reduce padding
+    @media (max-width: 991px) {
+      .layout__region {
+        padding: 48px 20px;
+      }
+    }
+  }
+
+  // =========================================================================
+  // Section 3: PROGRAMS (.landing-programs-section)
+  // Dark background, horizontal cards with red border + banner-tag
+  // =========================================================================
+  .landing-programs-section {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 80px 30px;
+    background-color: #000000;
+    color: #ffffff;
+
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #ffffff;
+      margin: 18px 0;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    // Intro paragraph under heading
+    > p,
+    .programs-intro {
+      font-size: 20px;
+      line-height: 26px;
+      color: #ffffff;
+      margin: 16px 0 48px;
+      max-width: 1080px;
+    }
+
+    // Program card (horizontal)
+    .program-card,
+    .card-wrapper {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 auto 32px;
+      max-width: 1080px;
+      border: 1px solid #d12216;
+      background-color: transparent;
+      overflow: hidden;
+
+      // Banner tag (red, top-right corner)
+      .banner-tag,
+      .program-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 6px 20px;
+        background-color: #d12216;
+        color: #ffffff;
+        font-size: 20px;
+        line-height: 33px;
+        z-index: 2;
+
+        @media (max-width: 767px) {
+          position: static;
+          display: block;
+          text-align: center;
+          font-size: 16px;
+        }
+      }
+
+      // Text column
+      > .column,
+      .program-card-content {
+        flex: 1 1 50%;
+        min-width: 300px;
+        padding: 80px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        h3,
+        .subtitle {
+          font-family: inherit;
+          font-size: 31.26px;
+          font-weight: 400;
+          line-height: 40.6px;
+          color: #ffffff;
+          margin: 18px 0;
+        }
+
+        p,
+        .text {
+          font-size: 20px;
+          line-height: 26px;
+          color: #ffffff;
+          margin: 16px 0;
+        }
+      }
+
+      // Image column
+      > figure,
+      .image-container--horizontal,
+      .program-card-image {
+        flex: 1 1 50%;
+        min-width: 300px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: 100%;
+          min-height: 280px;
+          object-fit: cover;
+        }
+      }
+
+      // Alternate layout: even cards have image on the left
+      &:nth-child(even) {
+        flex-direction: row-reverse;
+
+        .banner-tag,
+        .program-badge {
+          right: auto;
+          left: 0;
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // Section 4: PARTNERS (.landing-partners-section)
+  // White background, 4-column grid of logos inverted
+  // =========================================================================
+  .landing-partners-section {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 80px 30px;
+    background-color: #ffffff;
+    color: #000000;
+
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: clamp(1.938rem, 1.795rem + 0.71vw, 2.438rem);
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #000000;
+      margin: 18px 0;
+      text-align: left;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    p,
+    .partners-subtitle {
+      font-size: 20px;
+      line-height: 26px;
+      color: #000000;
+      margin: 16px auto 48px;
+      /*max-width: 900px;*/
+      text-align: left;
+    }
+
+    // Logo grid (4 cols desktop)
+    .logo-grid,
+    .partners-logos,
+    .partners-featured {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      align-items: center;
+      justify-items: center;
+      max-width: 1080px;
+      margin: 0 auto;
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @media (min-width: 992px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      img {
+        max-width: 100%;
+        width: auto;
+        height: 92px;
+        object-fit: contain;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // Section 5: MADRID (.landing-madrid-section)
+  // Dark background, text + media (video or image)
+  // =========================================================================
+  .landing-madrid-section {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0;
+
+    // If this section uses a two-col layout, fill viewport edge-to-edge
+    > .layout,
+    > .row {
+      margin: 0;
+    }
+
+    .layout__region {
+      padding: 0;
+    }
+
+    // Text column
+    .layout__region--second,
+    .madrid-content {
+      padding: 80px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    // Media column (image/iframe)
+    .layout__region--first,
+    .madrid-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img,
+      iframe,
+      video {
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+        object-fit: cover;
+        border: 0;
+      }
+    }
+
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #ffffff;
+      margin: 18px 0;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    p,
+    .text {
+      font-size: 20px;
+      line-height: 26px;
+      color: #ffffff;
+      margin: 16px 0;
+    }
+  }
+
+  // =========================================================================
+  // Section 6: REFERENTES (.landing-referentes-section)
+  // Same as Madrid but mirrored (text right, media left) — both dark.
+  // =========================================================================
+  .landing-referentes-section {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0;
+
+    > .layout,
+    > .row {
+      margin: 0;
+    }
+
+    .layout__region {
+      padding: 0;
+    }
+
+    .layout__region--first,
+    .referentes-content {
+      padding: 80px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .layout__region--second,
+    .referentes-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img,
+      iframe,
+      video {
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+        object-fit: cover;
+        border: 0;
+      }
+    }
+
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #ffffff;
+      margin: 18px 0;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    p,
+    .text {
+      font-size: 20px;
+      line-height: 26px;
+      color: #ffffff;
+      margin: 16px 0;
+    }
+  }
+
+  // =========================================================================
+  // Section 7: FINAL CTA (.landing-final-cta-section / .red-container)
+  // Red background, centered heading + white CTA button.
+  // Mirrors the original .red-container markup:
+  //   section.red-container > .custom-grid > .column > h2.title + a.cta-button
+  // =========================================================================
+  .landing-final-cta-section,
+  .red-container {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 80px 30px;
+    background-color: #d12216;
+    color: #ffffff;
+    text-align: center;
+
+    // Centered grid wrapper (matches original .custom-grid)
+    .custom-grid {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      min-block-size: 40dvb;
+    }
+
+    // Column wrapper (.column)
+    .column {
+      box-sizing: border-box;
+      padding-inline: clamp(1rem, 0.857rem + 0.71vw, 1.5rem);
+      padding-block: clamp(2rem, 1.429rem + 2.86vw, 4rem);
+    }
+
+    h2,
+    .title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #ffffff;
+      margin: 0 auto;
+      max-inline-size: 35ch;
+      max-width: 900px;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    // CTA on red bg: white pill button with black text
+    .landing-cta-btn,
+    a.cta-button,
+    .btn-primary,
+    .btn-danger {
+      display: inline-block;
+      margin-inline: auto;
+      margin-block-start: 2rem;
+      padding: 10px 20px;
+      background: #ffffff;
+      color: #000000 !important;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid #ffffff;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+
+      &:hover,
+      &:focus {
+        background: transparent;
+        color: #ffffff !important;
+        border-color: #ffffff;
+      }
+    }
+  }
+
+  // =========================================================================
+  // Section 8: FOOTER (#layout-footer / .layout-footer)
+  // Black background, centered logo + copyright + legal links.
+  // Adapts to the Drupal Layout Builder markup:
+  //   .layout-footer > .col.layout__region--main > .invert-img.text-center
+  //     > article.media (logo SVG) + <p> copyright + <p> legal links
+  // =========================================================================
+  #layout-footer,
+  .layout-footer {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 80px 30px;
+
+    @media (max-width: 767px) {
+      padding: 48px 20px;
+    }
+
+    // Layout region / inner wrapper
+    .layout__region,
+    .invert-img {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    // TAI logo (SVG media). Force white via filter regardless of source color.
+    article.media,
+    .field--items {
+      display: block;
+    }
+
+    // The .field--item directly wraps the logo + copyright + legal links.
+    // Use flex column with gap to space them evenly.
+    .field--item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    // Hide Drupal field label on the logo
+    .field--label--visually-hidden,
+    .visually-hidden {
+      position: absolute !important;
+      clip: rect(0, 0, 0, 0);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    img,
+    img.img-fluid {
+      display: block;
+      width: auto;
+      max-width: 250px;
+      height: auto;
+      margin: 0 auto;
+      filter: brightness(0) invert(1);
+    }
+
+    // Copyright and legal paragraphs
+    p,
+    p.text-white,
+    p.text-center {
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 26px;
+      color: #ffffff;
+      margin: 0;
+      max-inline-size: 65ch;
+      text-align: center;
+
+      @media (max-width: 767px) {
+        font-size: 16px;
+        line-height: 22px;
+      }
+    }
+
+    // Legal links row
+    .links-footer {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 0 0.25rem;
+      transition: opacity 0.2s ease;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+        color: #ffffff;
+        opacity: 0.85;
+      }
+
+      @media (max-width: 767px) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  // =========================================================================
+  // Text + Media Rows (block_content: text_media_rows)
+  // =========================================================================
+  .landing-text-media-section {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 4rem 1.25rem;
+
+    @media (min-width: 992px) { padding: 5rem 3rem; }
+
+    &__header {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      margin-block-end: 2rem;
+    }
+
+    &__title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #fff;
+      margin: 18px 0;
+      @media (min-width: 768px) { font-size: 2.5rem; }
+    }
+
+    &__subtitle {
+      color: #d0d0d0;
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 26px;
+      color: #fff;
+      max-inline-size: 1080px;
+      margin: 16px 0;
+
+      p { margin: 0 0 0.5rem; }
+    }
+
+    .text-media-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      max-inline-size: 1080px;
+      margin-inline: auto;
+
+      // Aplana wrappers de Drupal para que las filas sean hijos visuales
+      // directos del grid y :nth-child() funcione.
+      > div,
+      .field--items,
+      .field--item {
+        display: contents;
+      }
+    }
+  }
+
+  .text-media-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+
+    @media (min-width: 768px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    &__title {
+      font-size: 1.75rem !important;
+      font-weight: 400;
+      color: #ffffff;
+      margin: 0;
+
+      @media (min-width: 768px) { font-size: 2.25rem; }
+    }
+
+    &__description {
+      color: #d0d0d0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+
+      p { margin: 0 0 0.5rem; }
+    }
+
+    &__cta {
+      text-decoration: none;
+    }
+
+    &__media {
+      min-inline-size: 0;
+    }
+
+    &__video {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      inline-size: 100%;
+      overflow: hidden;
+
+      iframe {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        border: 0;
+      }
+    }
+
+    &__image img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      object-fit: cover;
+    }
+
+    // Inner .column wrapper inside each row (matches original layout).
+    // Adds fluid padding matching the taiarts.com landing.
+    .column {
+      box-sizing: border-box;
+      padding-inline: clamp(1rem, 0.857rem + 0.71vw, 1.5rem);
+      padding-block: clamp(2rem, 1.429rem + 2.86vw, 4rem);
+    }
+  }
+
+  // Alternancia: filas pares colocan el media a la izquierda y el texto a la derecha.
+  @media (min-width: 768px) {
+    .text-media-grid .text-media-row:nth-child(even),
+    .text-media-grid .field--item:nth-child(even) .text-media-row {
+      .text-media-row__text { order: 2; }
+      .text-media-row__media { order: 1; }
+    }
+  }
+
+  // =========================================================================
+  // Industry Partners Logos (block_content: industry_partners_logos)
+  // =========================================================================
+  .landing-partners-section {
+    background-color: #ffffff;
+    color: #111111;
+    padding: 4rem 1.25rem;
+
+    @media (min-width: 992px) { padding: 5rem 3rem; }
+
+    &__header {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      margin-block-end: 2rem;
+    }
+
+    &__title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111111;
+      margin: 0 0 1rem;
+
+      @media (min-width: 768px) { font-size: 2.5rem; }
+    }
+
+    &__subtitle {
+      font-size: 1rem;
+      line-height: 1.5;
+      /*max-inline-size: 720px;*/
+      color: #333333;
+
+      p { margin: 0 0 0.5rem; }
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 13vw));
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      justify-content: center;
+
+      // Aplana wrappers de Drupal para que los media items sean hijos
+      // visuales directos del grid.
+      > div,
+      .field--items,
+      .field--item {
+        display: contents;
+      }
+
+      // Cada media referenciado se renderiza con su propia plantilla;
+      // apuntamos al <img> para unificar padding y color (monocromo).
+      img {
+        display: block;
+        inline-size: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        padding: clamp(1rem, 0.7143rem + 1.4286vw, 2rem);
+        filter: invert(1);
+      }
+    }
+  }
+
+  // =========================================================================
+  // Degrees Cards Section (block_content: degrees_cards_section)
+  // =========================================================================
+  .landing-degrees-section {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 80px 30px;
+
+    &__header {
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      margin-block-end: 2.5rem;
+      text-align: left;
+    }
+
+    &__title {
+      font-family: inherit;
+      font-size: 48.76px;
+      font-weight: 400;
+      line-height: 58.5px;
+      color: #ffffff;
+      margin: 18px 0;
+
+      @media (max-width: 767px) {
+        font-size: 32px;
+        line-height: 38px;
+      }
+    }
+
+    &__subtitle {
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 26px;
+      color: #ffffff;
+      max-inline-size: 1080px;
+      margin: 16px 0;
+
+      p { margin: 0 0 0.5rem; color: inherit; }
+    }
+
+    .degrees-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-inline-size: 1080px;
+      margin-inline: auto;
+
+      // Aplana wrappers de Drupal (<div> > .field--items > .field--item)
+      // para que las .degree-card sean hijos visuales directos del grid
+      // y los selectores :nth-child() funcionen sobre ellas.
+      > div,
+      .field--items,
+      .field--item {
+        display: contents;
+      }
+    }
+  }
+
+  .degree-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid #d12216;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr minmax(0, 56%);
+      align-items: center; // each cell keeps natural height; figure centers vertically
+    }
+
+    &__tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #d12216;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 33px;
+      padding: 6px 20px;
+      z-index: 2;
+      max-inline-size: 100%;
+
+      span { white-space: nowrap; }
+
+      @media (max-width: 767px) {
+        position: static;
+        display: block;
+        text-align: center;
+        font-size: 16px;
+      }
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      padding: 80px 30px;
+      gap: 1rem;
+
+      @media (max-width: 767px) {
+        padding: 48px 20px;
+      }
+    }
+
+    &__title {
+      font-family: inherit;
+      font-size: 31.26px;
+      font-weight: 400;
+      line-height: 40.6px;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    &__description {
+      font-family: inherit;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 26px;
+      flex-grow: 1;
+
+      p { margin: 0 0 0.5rem; color: inherit; }
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    // Pill-style CTA (red, uppercase, rounded) inside the card body.
+    &__cta {
+      margin-block: clamp(1rem, 0.714rem + 1.43vw, 2rem);
+      display: block;
+      text-align: center;
+      width: fit-content;
+      text-wrap: nowrap;
+      border-radius: 25px;
+      letter-spacing: 1px;
+      font-size: medium;
+      font-weight: 400;
+      text-transform: uppercase;
+      background-color: #d12216;
+      color: #fff !important;
+      text-decoration: none;
+      padding: 10px 20px;
+      transition: all .3s ease;
+      border: 1px solid #d12216;
+
+      &:hover,
+      &:focus {
+        background-color: #fff;
+        color: #000 !important;
+        border: 1px solid #000;
+        transform: scale(1.1);
+      }
+    }
+
+    // Certification logo slot (ARRI / AVID Certified) next to CTA.
+    &__logo {
+      max-height: 80px;
+      max-width: 180px;
+      display: flex;
+      align-items: center;
+
+      img {
+        object-fit: contain;
+        max-inline-size: 100%;
+        max-block-size: 80px;
+        aspect-ratio: auto;
+        width: auto;
+        height: auto;
+      }
+    }
+
+    &__figure {
+      position: relative;
+      margin: 0;
+      min-inline-size: 0;
+      overflow: hidden;
+      // Figure has natural height matching the image; the grid cell
+      // centers it vertically via align-items: center above. This keeps
+      // the caption (absolute bottom:0) anchored to the image itself.
+
+      > div,
+      > div > div,
+      article,
+      article > div,
+      picture {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .field,
+      .field--items,
+      .field--item {
+        display: block !important;
+        width: 100%;
+        height: auto;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+    }
+
+    // Caption overlay over image (bottom-left, white text, no background)
+    &__caption {
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      right: auto;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 10px;
+      color: #ffffff;
+      background: transparent;
+    }
+  }
+
+  // Alternancia: pares = imagen a la izquierda, texto a la derecha.
+  // Tras el display:contents de los wrappers, .degree-card es hijo visual
+  // del grid; aun así incluimos el selector sobre .field--item por si el
+  // wrapper recupera su visualización en otras vistas.
+  @media (min-width: 768px) {
+    .degrees-grid .degree-card:nth-child(even),
+    .degrees-grid .field--item:nth-child(even) .degree-card {
+      grid-template-columns: minmax(0, 56%) 1fr;
+
+      .degree-card__body { order: 2; }
+      .degree-card__figure { order: 1; }
+    }
+  }
+
+  // =========================================================================
+  // Responsive: Mobile adjustments
+  // =========================================================================
+  @media (max-width: 767px) {
+    .hero {
+      min-height: 50vh;
+
+      .text h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .landing-madrid-section,
+    .landing-referentes-section {
+      .layout__region--first,
+      .layout__region--second {
+        img {
+          min-height: 250px;
+        }
+      }
+    }
+
+    .landing-programs-section {
+      .program-card:nth-child(even) .row,
+      .card:nth-child(even) .row {
+        flex-direction: column;
+      }
+
+      .program-card .row,
+      .card .row {
+        flex-direction: column;
+      }
+    }
+
+    .degree-card {
+      &__figure {
+        aspect-ratio: 16 / 9;
+      }
+    }
+  }
+}

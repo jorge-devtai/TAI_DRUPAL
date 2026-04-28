@@ -1,0 +1,169 @@
+
+// Styles for the Lead Form page, inspired by form.html
+
+// Google Font import
+/* @import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;500;700&display=swap'); */
+
+// Apply styles only to the lead form page to avoid affecting the rest of the site.
+body.path-lead-form {
+    font-family: 'Arial', sans-serif;
+    background-color: #111111;
+    color: #ffffff;
+
+    // Hide the default header, breadcrumbs, and footer on this specific page
+    & > .gge-content-wrapper > header,
+    .breadcrumb, 
+    
+    & > .gge-content-wrapper > footer {
+        display: none;
+    }
+
+    .lead-form-information { display: none;}
+
+    // The form container needs to be full width to participate in the new layout
+    .region--content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    // The form itself
+    .gge-af-connector-lead-form-front-form {
+        h2 {
+            font-size: 3.25rem; // display-5
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 0;
+        }
+
+        .fw-bold {
+            font-weight: 400 !important;
+        }
+        
+        .form-label { display: none !important; }
+
+        .lead-form-subtitle {
+            font-size: 1.25rem; // fs-5
+            color: #6c757d; // text-white-50
+            margin-bottom: 3rem;            
+        }
+
+        .form-control, .form-select {
+            background-color: #ffffff;
+            border: 1px solid #ffffff;
+            color: #333;
+            border-radius: 0;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            margin: 0rem;
+            
+            &.phone_international-number {
+                padding-left: 56px;
+            }
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff;
+            color: #333;
+            border-color: #e53935;
+            box-shadow: 0 0 0 0.25rem rgba(229, 57, 53, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+        
+        .af-component-phone-international {
+            .iti--allow-dropdown{
+                width: 100%;
+                .iti__country{
+                    .iti__country-name {
+                        color: #999;
+                    }
+                }
+            }
+        }
+
+        // The legal text at the bottom of the form
+        .form-legal-text {
+            color: #6c757d; // text-white-50
+            font-size: 0.75rem;
+            margin-bottom: 1.5rem;
+            a {
+                color: #ffffff;
+            }
+        }
+
+        // The privacy policy checkbox
+        .form-check {
+            margin-bottom: 1.5rem;
+            .form-check-input {
+                border-radius: 0;
+                &:checked {
+                    background-color: #e53935;
+                    border-color: #e53935;
+                }
+            }
+            .form-check-label a {
+                color: #ffffff;
+                text-decoration: underline;
+            }
+        }
+
+        // Style the submit button
+        .button--primary, .btn-primary, .btn-outline-dark {
+            background-color: #e53935;
+            color: #ffffff;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border-radius: 0;
+
+            &:hover {
+                background-color: #c62828;
+                color: #ffffff;
+            }
+        }
+        .lead-form-legal-terms {
+            display: none;
+        }
+    }
+
+    // The right-side image column for the two-column layout
+    .lead-form-image-column {
+        background-image: url('/themes/custom/taiarts/assets/images/f4702ba69c70d63d2792c0364d3a363483c1ec13.jpg');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        min-height: 400px;
+        -webkit-transform:scaleX(-1);
+        -moz-transform:scaleX(-1);
+        -ms-transform:scaleX(-1);
+        -o-transform:scaleX(-1);
+        transform:scaleX(-1);
+    }
+
+    // The footer for this specific page
+    .lead-form-footer {
+        background-color: #ffffff;
+        color: #555555;
+        font-size: 0.75rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid #e0e0e0;
+        text-align: center;
+
+        a {
+            text-decoration: underline;
+            color: #555555;
+            margin: 0 0.5rem;
+
+            &:hover {
+                color: #111111;
+            }
+        }
+    }
+}

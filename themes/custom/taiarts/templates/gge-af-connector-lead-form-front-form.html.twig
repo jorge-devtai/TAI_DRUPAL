@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Theme override for the Lead form.
+ *
+ * Available variables:
+ * - form: The form render array.
+ */
+#}
+{# devel_dump(form) #}
+{# {{ devel_dump() }} #}
+{# Logo #}
+{% if custom_logo %}
+<div class="mb-5">
+    <img src="{{ custom_logo|default('/themes/custom/taiarts/assets/images/logotype-tai-2025.png') }}" alt="Logo TAI" width="205" height="auto" class="mb-4">
+</div>
+{% endif %}
+{# Header #}
+<h2 class="display-5 fw-bold mb-2">{{ custom_title|default('Solicita información sobre nuestros estudios') }}</h2>
+<div class="fs-5 mb-5 text-white-50 lead-form-subtitle">
+  {{ custom_subtitle|default('¡Te contestaremos lo antes posible!')|raw }}
+</div>
+
+{% if custom_description and lead_form_layout in ['image_right_form_left', 'image_left_form_right'] %}
+  <div class="mb-4 lead-form-description">
+    {{ custom_description|raw }}
+  </div>
+{% endif %}
+
+{# Form #}
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      {{ form.first_name }}
+    </div>
+    <div class="col-md-6">
+      {{ form.last_name }}
+    </div>
+  </div>
+
+  {{ form|without('first_name', 'last_name') }}
+
+

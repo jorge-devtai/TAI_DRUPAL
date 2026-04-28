@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Theme override for the "Text + Media row" paragraph.
+ *
+ * Renderiza una fila con bloque de texto (título/descripción/CTA) y media
+ * (iframe de vídeo si hay URL, en caso contrario la imagen).
+ */
+#}
+{% set title = content.field_row_title[0]['#context']['value'] ?? '' %}
+{% set video_url = content.field_row_video_url[0]['#context']['value'] ?? '' %}
+{% set cta_url = content.field_row_cta[0]['#url'] ?? '' %}
+{% set cta_title = paragraph.field_row_cta.title ?? 'Más información' %}
+
+<article{{ attributes.addClass('text-media-row') }}>
+  <div class="text-media-row__text column">
+    {% if title %}
+      <h3 class="text-media-row__title">{{ title }}</h3>
+    {% endif %}
+    {% if content.field_row_description|render|trim %}
+      <div class="text-media-row__description">
+        {{ content.field_row_description }}
+      </div>
+    {% endif %}
+    {% if cta_url %}
+      <a class="text-media-row__cta landing-cta-btn" href="{{ cta_url }}">{{ cta_title }}</a>
+    {% endif %}
+  </div>
+
+  <div class="text-media-row__media column">
+    {% if video_url %}
+      <div class="text-media-row__video">
+        <iframe
+          src="{{ video_url }}?autoplay=false&loop=true&muted=true&preload=true&responsive=true&controls=0"
+          loading="lazy"
+          aria-hidden="true"
+          role="presentation"
+          allow="accelerometer; gyroscope; encrypted-media; picture-in-picture;"
+          allowfullscreen="true">
+        </iframe>
+      </div>
+    {% elseif content.field_row_image|render|trim %}
+      <div class="text-media-row__image column">
+        {{ content.field_row_image }}
+      </div>
+    {% endif %}
+  </div>
+</article>

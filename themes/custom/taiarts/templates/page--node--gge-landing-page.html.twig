@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Theme override for landing page nodes (gge_landing_page).
+ *
+ * Renders all regions to ensure JS libraries load correctly,
+ * but hides header/footer/sidebars visually via CSS.
+ */
+#}
+<div class="gge-content-wrapper landing-page-wrapper">
+  {# Header rendered but hidden via CSS to load JS dependencies #}
+  <header class="landing-page-hidden">
+    {% if page.header_overtop %}
+      {{ page.header_overtop }}
+    {% endif %}
+    {% if page.header_top %}
+      {{ page.header_top }}
+    {% endif %}
+    {% if page.navigation or page.navigation_collapsible %}
+      {{ page.navigation }}
+      {{ page.navigation_collapsible }}
+    {% endif %}
+  </header>
+
+  <main role="main" class="landing-page-content">
+    <div id="main-content"></div>
+
+    {# Tabs (Edit, Layout, etc.) #}
+    {% if page.highlighted %}
+      <div class="landing-page-tabs">
+        {{ page.highlighted }}
+      </div>
+    {% endif %}
+
+    {{ page.content }}
+
+    {% if page.trigger_box %}
+      <section class="trigger-box-section">
+        {{ page.trigger_box }}
+      </section>
+    {% endif %}
+  </main>
+
+  {# Footer rendered but hidden via CSS #}
+  <footer class="landing-page-hidden">
+    {% if page.footer %}
+      {{ page.footer }}
+    {% endif %}
+    {% if page.sub_footer %}
+      {{ page.sub_footer }}
+    {% endif %}
+  </footer>
+</div>

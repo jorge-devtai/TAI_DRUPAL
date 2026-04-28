@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Theme override for the "Text + Media Rows" block type.
+ *
+ * Renderiza filas alternadas de bloque de texto + media (vídeo/imagen).
+ *
+ * Available variables:
+ * - content: Block content fields.
+ */
+#}
+{% set title = content.field_section_title[0]['#context']['value'] ?? '' %}
+
+<section{{ attributes.addClass('landing-text-media-section', 'dark-container', 'contextual-region') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {% if title or content.field_section_subtitle|render|trim %}
+    <header class="landing-text-media-section__header">
+      {% if title %}
+        <h2 class="landing-text-media-section__title">{{ title }}</h2>
+      {% endif %}
+      {% if content.field_section_subtitle|render|trim %}
+        <div class="landing-text-media-section__subtitle">
+          {{ content.field_section_subtitle }}
+        </div>
+      {% endif %}
+    </header>
+  {% endif %}
+
+  {% if content.field_media_rows|render|trim %}
+    <div class="text-media-grid">
+      {{ content.field_media_rows }}
+    </div>
+  {% endif %}
+</section>

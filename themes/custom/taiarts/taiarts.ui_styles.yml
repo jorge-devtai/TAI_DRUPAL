@@ -1,0 +1,52 @@
+################################################################################
+# TAI Custom Background Colors
+# Extends Bootstrap background utilities with TAI brand colors.
+################################################################################
+
+colors_background_color:
+  category: "Background"
+  label: "Background color"
+  description: "Bootstrap background colors + TAI custom colors."
+  options:
+    bg-primary: "Primary"
+    bg-primary-subtle: "Primary subtle"
+    bg-secondary: "Secondary"
+    bg-secondary-subtle: "Secondary subtle"
+    bg-success: "Success"
+    bg-success-subtle: "Success subtle"
+    bg-danger: "Danger"
+    bg-danger-subtle: "Danger subtle"
+    bg-warning: "Warning"
+    bg-warning-subtle: "Warning subtle"
+    bg-info: "Info"
+    bg-info-subtle: "Info subtle"
+    bg-light: "Light"
+    bg-light-subtle: "Light subtle"
+    bg-dark: "Dark"
+    bg-dark-subtle: "Dark subtle"
+    bg-body-secondary: "Body secondary"
+    bg-body-tertiary: "Body tertiary"
+    bg-body: "Body"
+    bg-white: "White"
+    bg-black: "Black"
+    bg-transparent: "Transparent"
+    text-bg-primary: "Primary with contrasting foreground"
+    text-bg-secondary: "Secondary with contrasting foreground"
+    text-bg-success: "Success with contrasting foreground"
+    text-bg-danger: "Danger with contrasting foreground"
+    text-bg-warning: "Warning with contrasting foreground"
+    text-bg-info: "Info with contrasting foreground"
+    text-bg-light: "Light with contrasting foreground"
+    text-bg-dark: "Dark with contrasting foreground"
+    # TAI Custom Colors
+    bg-tai-red: "TAI Red (#d12216)"
+    bg-tai-dark: "TAI Dark (#000000)"
+    bg-tai-gray: "TAI Gray (#f5f5f5)"
+    bg-tai-white: "TAI White (#ffffff)"
+    text-bg-tai-red: "TAI Red with white text"
+    text-bg-tai-dark: "TAI Dark with white text"
+    text-bg-tai-white: "TAI White with dark text"
+  previewed_with:
+    - border
+    - p-2
+  weight: -85

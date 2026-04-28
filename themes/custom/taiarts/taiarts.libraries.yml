@@ -1,0 +1,19 @@
+# Custom styles for the taiarts theme.
+global-styling:
+  version: 1.0.0
+  css:
+    theme:
+      assets/css/custom.css: {}
+      assets/css/custom-style.css: { weight: 1 }
+# Librería específica para el formulario de leads
+lead_form_scripts:
+  version: 1.0.0
+  js:
+    assets/js/lead-form.js: {}
+
+# Landing page styles (gge_landing_page).
+landing-page:
+  version: 1.0.0
+  css:
+    theme:
+      assets/css/landing-page.css: {}

@@ -1,0 +1,28 @@
+name: taiarts
+type: theme
+description: ''
+core_version_requirement: ^10
+'base theme': gge_group_cms_theme
+libraries:
+  - taiarts/global-styling
+regions:
+  header_overtop: 'Top Header'
+  header_top: Header
+  navigation: Navigation
+  navigation_collapsible: 'Navigation (Collapsible)'
+  header: 'Top Bar'
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar_first: Primary
+  sidebar_second: Secondary
+  trigger_box: 'Trigger box'
+  footer: Footer
+  sub_footer: Subfooter
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+  offcanvas_right: 'Offcanvas Right'
+ckeditor5-stylesheets:
+  - assets/css/ckeditor5.css
+version: 1.0.0
+generator: 'gge_group_cms_theme_starterkit:unknown-version'

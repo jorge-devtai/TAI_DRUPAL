@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Theme override for the "Industry Partners Logos" block type.
+ *
+ * Renderiza una sección clara con título/subtítulo y un grid centrado
+ * de logos de partners (filtrados a monocromo vía CSS).
+ *
+ * Available variables:
+ * - content: Block content fields.
+ */
+#}
+{% set title = content.field_section_title[0]['#context']['value'] ?? '' %}
+
+<section{{ attributes.addClass('landing-partners-section', 'light-container', 'contextual-region') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {% if title or content.field_section_subtitle|render|trim %}
+    <header class="landing-partners-section__header">
+      {% if title %}
+        <h2 class="landing-partners-section__title">{{ title }}</h2>
+      {% endif %}
+      {% if content.field_section_subtitle|render|trim %}
+        <div class="landing-partners-section__subtitle">
+          {{ content.field_section_subtitle }}
+        </div>
+      {% endif %}
+    </header>
+  {% endif %}
+
+  {% if content.field_partner_logos|render|trim %}
+    <div class="partners-grid">
+      {{ content.field_partner_logos }}
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,3 @@
+taiarts.settings:
+  type: gge_group_cms_theme.settings
+  label: 'taiarts settings'

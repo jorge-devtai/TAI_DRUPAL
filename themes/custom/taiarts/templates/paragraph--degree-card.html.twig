@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Theme override for the "Degree card" paragraph.
+ *
+ * Available variables:
+ * - content: Paragraph fields.
+ * - paragraph: The paragraph entity.
+ */
+#}
+{% set tag = content.field_degree_tag[0]['#context']['value'] ?? '' %}
+{% set title = content.field_degree_title[0]['#context']['value'] ?? '' %}
+{% set caption = content.field_degree_caption[0]['#context']['value'] ?? '' %}
+{% set cta_url = content.field_degree_cta[0]['#url'] ?? '' %}
+{% set cta_title = paragraph.field_degree_cta.title ?? 'Más información' %}
+
+<article{{ attributes.addClass('degree-card') }}>
+  {% if tag %}
+    <div class="degree-card__tag"><span>{{ tag }}</span></div>
+  {% endif %}
+
+  <div class="degree-card__body">
+    {% if title %}
+      <h3 class="degree-card__title">{{ title }}</h3>
+    {% endif %}
+
+    {% if content.field_degree_description|render|trim %}
+      <div class="degree-card__description">
+        {{ content.field_degree_description }}
+      </div>
+    {% endif %}
+
+    <div class="degree-card__actions">
+      {% if cta_url %}
+        <a class="degree-card__cta landing-cta-btn" href="{{ cta_url }}">{{ cta_title }}</a>
+      {% endif %}
+      {% if content.field_degree_logo|render|trim %}
+        <div class="degree-card__logo">
+          {{ content.field_degree_logo }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if content.field_degree_image|render|trim %}
+    <figure class="degree-card__figure">
+      {{ content.field_degree_image }}
+      {% if caption %}
+        <figcaption class="degree-card__caption">{{ caption }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+</article>

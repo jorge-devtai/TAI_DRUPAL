@@ -1,0 +1,12 @@
+{
+  "name": "taiarts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "./node_modules/.bin/sass assets/scss/custom.scss assets/css/custom.css --style=compressed",
+    "watch": "./node_modules/.bin/sass assets/scss/custom.scss assets/css/custom.css --style=compressed --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.58.3"
+  }
+}

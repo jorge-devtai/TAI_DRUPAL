@@ -1,0 +1,71 @@
+ {#
+/**
+ * @file
+ * Theme override for a lead form page.
+ *
+ * Available variables:
+ * - lead_form_layout: Layout key (image_right_form_left, image_left_form_right,
+ *   description_left_form_right, description_right_form_left).
+ * - lead_form_background_image: URL of the background image.
+ * - lead_form_description: Rendered HTML of the description field.
+ */
+#}
+{# {{ devel_dump() }} #}
+{{ attach_library('taiarts/lead_form_scripts') }}
+
+{% set layout = lead_form_layout|default('image_right_form_left') %}
+{% set form_first = layout in ['image_right_form_left', 'description_right_form_left'] %}
+{% set show_description = layout in ['description_left_form_right', 'description_right_form_left'] %}
+
+<div class="dialog-off-canvas-main-canvas d-flex flex-column flex-grow-1" data-off-canvas-main-canvas>
+  {# Main Content #}
+  <header>
+    <div class="container-fluid g-0">
+      <div class="row g-0 header-top header-row">
+        <div class="logo-container">
+          <img width="80" height="16" src="https://bunny-wp-pullzone-tsw4mytydl.b-cdn.net/wp-content/uploads/2025/09/New_logotipoTAI_2025.svg" class=" ls-is-cached lazyloaded logo-form" alt="" data-src="https://bunny-wp-pullzone-tsw4mytydl.b-cdn.net/wp-content/uploads/2025/09/New_logotipoTAI_2025.svg" decoding="async">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow-1">
+    <div class="container-fluid g-0">
+      <div class="row g-0 layout--{{ layout }}" style="min-height: 100vh;">
+        {# Form Column #}
+        <div class="col-lg-6 d-flex flex-column justify-content-center {{ form_first ? 'order-lg-1' : 'order-lg-2' }}">
+          <div id="main-content" class="p-4 p-md-5 mx-auto" style="max-width: 620px; width: 100%;">
+            {{ page.content }}
+          </div>
+        </div>
+
+        {# Side Column: Image or Description #}
+        {% if show_description %}
+          <div class="col-lg-6 d-flex flex-column justify-content-center lead-form-description-column {{ form_first ? 'order-lg-2' : 'order-lg-1' }}">
+            <div class="p-4 p-md-5 mx-auto" style="max-width: 620px; width: 100%;">
+              {{ lead_form_description|raw }}
+            </div>
+          </div>
+        {% else %}
+          <div class="d-sm-block col-lg-6 lead-form-image-column {{ form_first ? 'order-lg-2' : 'order-lg-1' }}"{% if lead_form_background_image %} style="background-image: url('{{ lead_form_background_image }}');"{% endif %}>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  {# Footer #}
+  <footer class="lead-form-footer text-center">
+    <div class="container">
+      <p class="mb-0">
+        <span>ESCUELA UNIVERSITARIA DE ARTES TAI © 2025 – Todos los derechos reservados</span>
+        <span class="mx-2 d-none d-md-inline-block">|</span>
+        <span class="d-md-inline-block mt-2 mt-sm-0">
+          <a href="#" class="footer-link">Política de privacidad</a>
+          <a href="#" class="footer-link">Política de cookies</a>
+          <a href="#" class="footer-link">Configuración de cookies</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+</div>

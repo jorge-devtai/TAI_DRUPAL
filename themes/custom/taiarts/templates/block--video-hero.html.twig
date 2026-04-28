@@ -1,0 +1,74 @@
+{#
+/**
+ * @file
+ * Theme override for the Video Hero block type.
+ *
+ * Renders a full-viewport hero section with background video (iframe),
+ * fixed header-nav (red), centered text, CTA button and partner badge.
+ *
+ * Available variables:
+ * - content: Block content fields.
+ */
+#}
+{% set video_desktop = content.field_video_url_desktop[0]['#context']['value'] ?? '' %}
+{% set video_mobile = content.field_video_url_mobile[0]['#context']['value'] ?? video_desktop %}
+{% set title = content.field_hero_title[0]['#context']['value'] ?? '' %}
+{% set cta_text = content.field_hero_cta_text[0]['#context']['value'] ?? '' %}
+{% set cta_url = content.field_hero_cta_url[0]['#url'] ?? '' %}
+
+<section{{ attributes.addClass('landing-hero-video', 'contextual-region') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {# Background video(s) #}
+  {% if video_desktop %}
+    <div class="video-background">
+      <iframe
+        class="desktop-video"
+        src="{{ video_desktop }}?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=0"
+        loading="eager"
+        aria-hidden="true"
+        role="presentation"
+        fetchpriority="high"
+        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+        allowfullscreen="true">
+      </iframe>
+
+      {% if video_mobile %}
+        <iframe
+          class="mobile-video"
+          src="{{ video_mobile }}?autoplay=true&loop=true&muted=true&preload=true&responsive=true&controls=0"
+          loading="eager"
+          aria-hidden="true"
+          role="presentation"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen="true">
+        </iframe>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {# Hero centered content #}
+  <div class="slider-info">
+    {% if title %}
+      <h1 class="slider-title">{{ title }}</h1>
+    {% endif %}
+
+    {% if content.field_hero_subtitle|render|trim %}
+      <h2 class="slider-subtitle">
+        {{ content.field_hero_subtitle }}
+      </h2>
+    {% endif %}
+
+    {% if cta_text and cta_url %}
+      <a class="cta-button" href="{{ cta_url }}">{{ cta_text }}</a>
+    {% endif %}
+  </div>
+
+  {# Partner badge (logo universidad) #}
+  {% if content.field_hero_badge|render|trim %}
+    <figure class="icon-slider">
+      {{ content.field_hero_badge }}
+    </figure>
+  {% endif %}
+</section>
